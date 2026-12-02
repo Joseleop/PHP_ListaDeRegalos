@@ -66,6 +66,7 @@ $lista = $objetoNinos->listarNinos();
 </head>
 
 <body>
+    <?php include("includes/menu.php"); ?>
     <h1>Niños</h1>
     <p><?php echo $mensaje; ?></p>
     <?php

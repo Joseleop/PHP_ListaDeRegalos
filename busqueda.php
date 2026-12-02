@@ -37,6 +37,7 @@ $listaRegalos = $objetoRegalos->listarRegalos();
 </head>
 
 <body>
+    <?php include("includes/menu.php"); ?>
     <h1>Búsqueda de regalos</h1>
 
     <p><?php echo $mensaje; ?></p>

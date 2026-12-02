@@ -16,6 +16,7 @@ $listaReyes = $objetoReyes->listarReyes();
 </head>
 
 <body>
+    <?php include("includes/menu.php"); ?>
     <h1>Reyes Magos</h1>
 
     <?php

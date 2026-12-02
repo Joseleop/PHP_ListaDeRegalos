@@ -1,14 +1,8 @@
 <?php
 
-require_once("Conexion.php");
+require_once("BaseDeDatos.php");
 
-class Regalos {
-    private $conexion;
-
-    public function __construct() {
-        $objetoConexion = new Conexion();
-        $this->conexion = $objetoConexion->abrirConexionBD();
-    }
+class Regalos extends BaseDeDatos {
 
     public function listarRegalos() {
         $sql = "SELECT regalos.idRegalo, regalos.nombreRegalo, regalos.precioRegalo, regalos.idReyFK, reyes.nombreRey
@@ -70,22 +64,22 @@ class Regalos {
     }
 
     public function listarRegalosDeNino($idNino) {
-    $sql = "SELECT regalos.idRegalo, regalos.nombreRegalo
+        $sql = "SELECT regalos.idRegalo, regalos.nombreRegalo
             FROM pedidos
             INNER JOIN regalos ON pedidos.idRegaloFK = regalos.idRegalo
             WHERE pedidos.idNinoFK = ?
             ORDER BY regalos.nombreRegalo";
 
-    $sentencia = $this->conexion->prepare($sql);
-    $sentencia->bind_param("i", $idNino);
-    $sentencia->execute();
+        $sentencia = $this->conexion->prepare($sql);
+        $sentencia->bind_param("i", $idNino);
+        $sentencia->execute();
 
-    $resultado = $sentencia->get_result();
+        $resultado = $sentencia->get_result();
 
-    $lista = [];
-    while ($fila = $resultado->fetch_assoc()) {
-        $lista[] = $fila;
+        $lista = [];
+        while ($fila = $resultado->fetch_assoc()) {
+            $lista[] = $fila;
+        }
+        return $lista;
     }
-    return $lista;
-}
 }

@@ -1,14 +1,8 @@
 <?php
 
-require_once("Conexion.php");
+require_once("BaseDeDatos.php");
 
-class Ninos {
-    private $conexion;
-
-    public function __construct() {
-        $objetoConexion = new Conexion();
-        $this->conexion = $objetoConexion->abrirConexionBD();
-    }
+class Ninos extends BaseDeDatos {
 
     public function listarNinos() {
         $sql = "SELECT idNino, nombreNino, apellidosNino, fechaNacimientoNino, esBuenoNino
