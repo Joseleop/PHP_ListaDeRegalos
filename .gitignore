@@ -1,0 +1,51 @@
+# ============================================
+#  .gitignore - ListaDeRegalos (PHP + MySQL)
+# ============================================
+
+# --- Sistema operativo ---
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+# macOS
+.DS_Store
+._*
+# Linux
+*~
+
+# --- Editores e IDEs ---
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+
+# --- PHP / dependencias (por si en el futuro usas Composer) ---
+vendor/
+composer.phar
+
+# --- Configuración local y secretos (por si en el futuro los separas) ---
+.env
+.env.*
+!.env.example
+
+# --- Logs, temporales y cachés ---
+*.log
+logs/
+tmp/
+temp/
+cache/
+*.tmp
+*.bak
+*.cache
+
+# --- Archivos de prueba que no van en la entrega ---
+prueba.php
+
+# --- Comprimidos (el zip de la entrega no se versiona) ---
+*.zip
+*.rar
+*.7z
