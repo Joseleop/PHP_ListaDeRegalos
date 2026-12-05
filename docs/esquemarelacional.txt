@@ -1,0 +1,7 @@
+ninos (#idNino, nombreNino, apellidosNino, fechaNacimientoNino, esBuenoNino)
+
+reyes (#idRey, nombreRey)
+
+regalos (#idRegalo, nombreRegalo, precioRegalo, idReyFK)
+
+pedidos (#idNinoFK, #idRegaloFK)
