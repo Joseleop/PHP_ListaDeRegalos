@@ -38,4 +38,23 @@ class Reyes extends BaseDeDatos {
         }
         return $lista;
     }
+
+    public function decidirRegaloAEntregar($entrega) {
+        if($entrega['esBuenoNino'] == 1){
+            return $entrega['nombreRegalo'];
+        }
+        else {
+            return 'Carbón';
+        }
+    }
+
+    public function calcularTotalGastado($entregasDelRey){
+        $total = 0;
+        foreach($entregasDelRey as $entrega){
+            if($entrega['esBuenoNino'] == 1){
+                $total += $entrega['precioRegalo'];
+            }
+        }
+        return $total;
+    }
 }

@@ -20,10 +20,6 @@ class Regalos extends BaseDeDatos {
         return $lista;
     }
 
-    public function formatearPrecio($precio) {
-        return number_format($precio, 2, ',', '.') . " €";
-    }
-
     public function insertarRegalo($nombre, $precio, $idRey) {
         $sql = "INSERT INTO regalos (nombreRegalo, precioRegalo, idReyFK) VALUES (?, ?, ?)";
 
@@ -81,5 +77,24 @@ class Regalos extends BaseDeDatos {
             $lista[] = $fila;
         }
         return $lista;
+    }
+
+    public function listarRegalosNoPedidos($idNino) {
+        $sql = "SELECT idRegalo, nombreRegalo
+            FROM regalos
+            WHERE idRegalo NOT IN (SELECT idRegaloFK FROM pedidos WHERE idNinoFK = ?)
+            ORDER BY nombreRegalo";
+
+        $sentencia = $this->conexion->prepare($sql);
+        $sentencia->bind_param("i", $idNino);
+        $sentencia->execute();
+
+        $resultado = $sentencia->get_result();
+
+        $regalosNoPedidos = [];
+        while ($fila = $resultado->fetch_assoc()) {
+            $regalosNoPedidos[] = $fila;
+        }
+        return $regalosNoPedidos;
     }
 }

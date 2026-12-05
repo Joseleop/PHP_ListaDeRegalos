@@ -73,17 +73,4 @@ class Ninos extends BaseDeDatos {
             return false;
         }
     }
-
-    public function formatearFecha($fecha) {
-        // Convierte "aaaa-mm-dd" (formato de la BD) en "dd/mm/aaaa"
-        return date("d/m/Y", strtotime($fecha));
-    }
-
-    public function formatearEsBueno($esBueno) {
-        if ($esBueno == 1) {
-            return "Sí";
-        } else {
-            return "No";
-        }
-    }
 }
