@@ -1,9 +1,11 @@
 <?php
 require_once("clases/Ninos.php");
 require_once("clases/Formato.php");
+require_once("clases/Validacion.php");
 
 $objetoNinos = new Ninos();
 $objetoFormato = new Formato();
+$objetoValidacion = new Validacion();
 
 $mensaje = "";
 
@@ -13,14 +15,22 @@ $valorFecha = "";
 $valorBueno = 1;
 $valorId = "";
 
+// Fecha máxima para el calendario del formulario (hoy)
+$fechaMaxima = $objetoValidacion->fechaMaximaNacimiento();
+
 if (isset($_POST["insertar"])) {
-    $nombre = $_POST["nombre"];
-    $apellidos = $_POST["apellidos"];
+    $nombre = trim($_POST["nombre"]);
+    $apellidos = trim($_POST["apellidos"]);
     $fechaNacimiento = $_POST["fechaNacimiento"];
     $esBueno = $_POST["bueno"];
 
-    $consultaCorrecta = $objetoNinos->insertarNino($nombre, $apellidos, $fechaNacimiento, $esBueno);
-    $mensaje = $consultaCorrecta ? "Niño agregado correctamente" : "No se ha podido agregar el niño";
+    $errorValidacion = $objetoValidacion->validarNino($nombre, $apellidos, $fechaNacimiento);
+    if ($errorValidacion != "") {
+        $mensaje = $errorValidacion;
+    } else {
+        $consultaCorrecta = $objetoNinos->insertarNino($nombre, $apellidos, $fechaNacimiento, $esBueno);
+        $mensaje = $consultaCorrecta ? "Niño agregado correctamente" : "No se ha podido agregar el niño";
+    }
 }
 
 if (isset($_POST["borrar"])) {
@@ -40,13 +50,18 @@ if (isset($_POST["editar"])) {
 
 if (isset($_POST["modificar"])) {
     $id = $_POST["idNino"];
-    $nombre = $_POST["nombre"];
-    $apellidos = $_POST["apellidos"];
+    $nombre = trim($_POST["nombre"]);
+    $apellidos = trim($_POST["apellidos"]);
     $fechaNacimiento = $_POST["fechaNacimiento"];
     $esBueno = $_POST["bueno"];
 
-    $consultaCorrecta = $objetoNinos->modificarNino($id, $nombre, $apellidos, $fechaNacimiento, $esBueno);
-    $mensaje = $consultaCorrecta ? "Niño modificado correctamente" : "No se ha podido modificar el niño";
+    $errorValidacion = $objetoValidacion->validarNino($nombre, $apellidos, $fechaNacimiento);
+    if ($errorValidacion != "") {
+        $mensaje = $errorValidacion;
+    } else {
+        $consultaCorrecta = $objetoNinos->modificarNino($id, $nombre, $apellidos, $fechaNacimiento, $esBueno);
+        $mensaje = $consultaCorrecta ? "Niño modificado correctamente" : "No se ha podido modificar el niño";
+    }
 }
 
 $listaNinos = $objetoNinos->listarNinos();

@@ -6,9 +6,12 @@ require_once("clases/Reyes.php");
 
 require_once("clases/Formato.php");
 
+require_once("clases/Validacion.php");
+
 $objetoRegalos = new Regalos();
 $objetoReyes = new Reyes();
 $objetoFormato = new Formato();
+$objetoValidacion = new Validacion();
 
 $mensaje = "";
 
@@ -19,13 +22,17 @@ $valorId = "";
 
 
 if (isset($_POST["insertar"])) {
-    $nombre = $_POST["nombre"];
+    $nombre = trim($_POST["nombre"]);
     $precio = $_POST["precio"];
     $idRey = $_POST["idRey"];
 
-    $consultaCorrecta = $objetoRegalos->insertarRegalo($nombre, $precio, $idRey);
-
-    $mensaje = $consultaCorrecta ? "Regalo añadido correctamente" : "No se ha podido añadir el regalo";
+    $errorValidacion = $objetoValidacion->validarRegalo($nombre, $precio);
+    if ($errorValidacion != "") {
+        $mensaje = $errorValidacion;
+    } else {
+        $consultaCorrecta = $objetoRegalos->insertarRegalo($nombre, $precio, $idRey);
+        $mensaje = $consultaCorrecta ? "Regalo añadido correctamente" : "No se ha podido añadir el regalo";
+    }
 }
 
 if (isset($_POST["borrar"])) {
@@ -43,11 +50,17 @@ if (isset($_POST["editar"])) {
 }
 if (isset($_POST["modificar"])) {
     $id = $_POST["idRegalo"];
-    $nombre = $_POST["nombre"];
+    $nombre = trim($_POST["nombre"]);
     $precio = $_POST["precio"];
     $idRey = $_POST["idRey"];
-    $consultaCorrecta = $objetoRegalos->modificarRegalo($id, $nombre, $precio, $idRey);
-    $mensaje = $consultaCorrecta ? "Regalo modificado correctamente" : "No se ha podido modificar el regalo";
+
+    $errorValidacion = $objetoValidacion->validarRegalo($nombre, $precio);
+    if ($errorValidacion != "") {
+        $mensaje = $errorValidacion;
+    } else {
+        $consultaCorrecta = $objetoRegalos->modificarRegalo($id, $nombre, $precio, $idRey);
+        $mensaje = $consultaCorrecta ? "Regalo modificado correctamente" : "No se ha podido modificar el regalo";
+    }
 }
 
 $listaRegalos = $objetoRegalos->listarRegalos();
