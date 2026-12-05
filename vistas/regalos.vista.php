@@ -39,9 +39,9 @@
 
         <?php foreach ($listaRegalos as $regalo): ?>
             <tr>
-                <td><?= $regalo["nombreRegalo"] ?> </td>
+                <td><?= htmlspecialchars($regalo["nombreRegalo"]) ?> </td>
                 <td><?= $objetoFormato->formatearPrecio($regalo["precioRegalo"]) ?></td>
-                <td><?= $regalo["nombreRey"] ?></td>
+                <td><?= htmlspecialchars($regalo["nombreRey"]) ?></td>
                 <td>
                     <form action="regalos.php" method="post">
                         <input type="hidden" name="idRegalo" value="<?= $regalo["idRegalo"] ?>">
@@ -58,7 +58,7 @@
         <input type="hidden" name="idRegalo" value="<?= $valorId ?>">
 
         <label>Nombre:
-            <input type="text" name="nombre" maxlength="100" required value="<?= $valorNombre ?>">
+            <input type="text" name="nombre" maxlength="100" required value="<?= htmlspecialchars($valorNombre) ?>">
         </label>
         <br>
 
@@ -76,7 +76,7 @@
                         <?=
                         /* Vemos si el option es selected o no || el etiquetita final no es una errata, cierra el elemento <option> tras el value y el (selected)*/
                         ($rey["idRey"] == $valorIdRey) ? "selected" : "" ?>>
-                        <?= $rey["nombreRey"] ?>
+                        <?= htmlspecialchars($rey["nombreRey"]) ?>
                     </option>
 
                 <?php endforeach; ?>

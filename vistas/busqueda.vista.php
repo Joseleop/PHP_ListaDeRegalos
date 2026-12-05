@@ -34,7 +34,7 @@
                     <option
                         value="<?= $nino["idNino"] ?>"
                         <?= ($nino["idNino"] == $idNinoSeleccionado) ? "selected" : "" ?>>
-                        <?= $nino["nombreNino"] . " " . $nino["apellidosNino"] ?>
+                        <?= htmlspecialchars($nino["nombreNino"] . " " . $nino["apellidosNino"]) ?>
                     </option>
                 <?php endforeach; ?>
             </select>
@@ -43,14 +43,14 @@
     </form>
 
     <?php if ($ninoSeleccionado != null): ?>
-        <h2>Regalos de <?= $ninoSeleccionado["nombreNino"] . " " . $ninoSeleccionado["apellidosNino"] ?></h2>
+        <h2>Regalos de <?= htmlspecialchars($ninoSeleccionado["nombreNino"] . " " . $ninoSeleccionado["apellidosNino"]) ?></h2>
 
         <?php if (count($regalosDelNino) == 0): ?>
             <p>Este niño todavía no ha pedido ningún regalo.</p>
         <?php else: ?>
             <ul>
                 <?php foreach ($regalosDelNino as $regalo): ?>
-                    <li><?= $regalo["nombreRegalo"]  ?></li>
+                    <li><?= htmlspecialchars($regalo["nombreRegalo"]) ?></li>
                 <?php endforeach ?>
             </ul>
         <?php endif; ?>
@@ -62,7 +62,7 @@
                     <?php foreach ($regalosDisponibles as $regalo): ?>
                         <option
                             value="<?= $regalo["idRegalo"] ?>">
-                            <?= $regalo["nombreRegalo"] ?>
+                            <?= htmlspecialchars($regalo["nombreRegalo"]) ?>
                         </option>
                     <?php endforeach; ?>
                 </select>

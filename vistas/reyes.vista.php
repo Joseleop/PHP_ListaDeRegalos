@@ -28,7 +28,7 @@
     <?php foreach ($listaReyes as $rey): ?>
         <?php $entregasDelRey = $objetoReyes->listarEntregas($rey['idRey']); ?>
 
-        <h2><?= $rey['nombreRey'] ?></h2>
+        <h2><?= htmlspecialchars($rey['nombreRey']) ?></h2>
         <table border="1">
             <!-- Cabecera de la tabla -->
             <tr>
@@ -39,8 +39,8 @@
             <!-- Una fila por cada entrega -->
             <?php foreach ($entregasDelRey as $entrega): ?>
                 <tr>
-                    <td><?= $objetoReyes->decidirRegaloAEntregar($entrega) ?></td>
-                    <td><?= $entrega['nombreNino'] . " " . $entrega['apellidosNino'] ?></td>
+                    <td><?= htmlspecialchars($objetoReyes->decidirRegaloAEntregar($entrega)) ?></td>
+                    <td><?= htmlspecialchars($entrega['nombreNino'] . " " . $entrega['apellidosNino']) ?></td>
                 </tr>
             <?php endforeach; ?>
 

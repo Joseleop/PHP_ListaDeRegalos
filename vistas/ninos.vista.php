@@ -41,8 +41,8 @@
 
         <?php foreach ($listaNinos as $nino): ?>
             <tr>
-                <td> <?= $nino["nombreNino"] ?> </td>
-                <td> <?= $nino["apellidosNino"] ?> </td>
+                <td> <?= htmlspecialchars($nino["nombreNino"]) ?> </td>
+                <td> <?= htmlspecialchars($nino["apellidosNino"]) ?> </td>
                 <td> <?= $objetoFormato->formatearFecha($nino["fechaNacimientoNino"]) ?> </td>
                 <td> <?= $objetoFormato->formatearEsBueno($nino["esBuenoNino"]) ?> </td>
                 <td>
@@ -62,13 +62,13 @@
         <input type="hidden" name="idNino" value="<?= $valorId ?>">
         <label>Nombre:
             <input type="text" name="nombre" maxlength="45" required
-                value="<?= $valorNombre ?>">
+                value="<?= htmlspecialchars($valorNombre) ?>">
         </label>
         <br>
 
         <label>Apellidos:
             <input type="text" name="apellidos" maxlength="100" required
-                value="<?= $valorApellidos ?>">
+                value="<?= htmlspecialchars($valorApellidos) ?>">
         </label>
         <br>
 
