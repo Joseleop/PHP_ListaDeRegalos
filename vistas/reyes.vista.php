@@ -16,20 +16,23 @@
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reyes Magos</title>
+    <?php include("includes/head.php"); ?>
 </head>
 
 <body>
-    <?php include("includes/menu.php"); ?>
+    <header>
+        <?php include("includes/menu.php"); ?>
+    </header>
+
+    <main>
     <h1>Reyes Magos</h1>
 
     <?php foreach ($listaReyes as $rey): ?>
         <?php $entregasDelRey = $objetoReyes->listarEntregas($rey['idRey']); ?>
 
         <h2><?= htmlspecialchars($rey['nombreRey']) ?></h2>
-        <table border="1">
+        <table class="tabla-reyes">
             <!-- Cabecera de la tabla -->
             <tr>
                 <th>Regalo</th>
@@ -51,6 +54,7 @@
             </tr>
         </table>
     <?php endforeach; ?>
+    </main>
 </body>
 
 </html>

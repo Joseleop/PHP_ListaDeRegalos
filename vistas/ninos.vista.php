@@ -19,17 +19,22 @@
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Niños</title>
+    <?php include("includes/head.php"); ?>
 </head>
 
 <body>
-    <?php include("includes/menu.php"); ?>
-    <h1>Niños</h1>
-    <p><?= $mensaje ?></p>
+    <header>
+        <?php include("includes/menu.php"); ?>
+    </header>
 
-    <table border="1">
+    <main>
+    <h1>Niños</h1>
+    <?php if ($mensaje != ""): ?>
+        <div class="aviso"><?= $mensaje ?></div>
+    <?php endif; ?>
+
+    <table>
         <!-- Header de la tabla -->
         <tr>
             <th>Nombre</th>
@@ -64,19 +69,16 @@
             <input type="text" name="nombre" maxlength="45" required
                 value="<?= htmlspecialchars($valorNombre) ?>">
         </label>
-        <br>
 
         <label>Apellidos:
             <input type="text" name="apellidos" maxlength="100" required
                 value="<?= htmlspecialchars($valorApellidos) ?>">
         </label>
-        <br>
 
         <label>Fecha de nacimiento:
             <input type="date" name="fechaNacimiento" required
                 value="<?= $valorFecha ?>">
         </label>
-        <br>
 
         <label>¿Ha sido bueno?
             <select name="bueno">
@@ -84,7 +86,6 @@
                 <option value="0" <?= ($valorBueno == 0) ? "selected" : "" ?>>No</option>
             </select>
         </label>
-        <br>
 
         <?php if ($valorId == ""): ?>
             <button type="submit" name="insertar">Añadir</button>
@@ -93,6 +94,7 @@
             <a href="ninos.php">Cancelar</a>
         <?php endif; ?>
     </form>
+    </main>
 </body>
 
 </html>

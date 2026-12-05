@@ -17,16 +17,21 @@
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Búsqueda</title>
+    <?php include("includes/head.php"); ?>
 </head>
 
 <body>
-    <?php include("includes/menu.php"); ?>
+    <header>
+        <?php include("includes/menu.php"); ?>
+    </header>
+
+    <main>
     <h1>Búsqueda de regalos</h1>
 
-    <p><?= $mensaje ?></p>
+    <?php if ($mensaje != ""): ?>
+        <div class="aviso"><?= $mensaje ?></div>
+    <?php endif; ?>
     <form action="busqueda.php" method="post">
         <label>Niño:
             <select name="idNino">
@@ -70,6 +75,7 @@
             <button type="submit" name="anadirRegalo">Añadir</button>
         </form>
     <?php endif; ?>
+    </main>
 </body>
 
 </html>

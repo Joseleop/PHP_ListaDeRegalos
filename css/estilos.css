@@ -1,0 +1,55 @@
+/* ===== Estilos propios (se cargan después de Pico) ===== */
+
+/* Notificación flotante con el resultado de la última acción */
+.aviso {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 10;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.5rem;
+    background: var(--pico-primary-background);
+    color: var(--pico-primary-inverse);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: desaparecer 4s forwards;
+}
+
+/* Se ve 3 segundos y se desvanece */
+@keyframes desaparecer {
+    0%, 75% { opacity: 1; }
+    100%    { opacity: 0; visibility: hidden; }
+}
+
+/* Botones de las filas (Borrar / Modificar): en línea y más pequeños */
+td form {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+/* (se repite con [type="submit"] porque Pico usa ese selector y si no, manda el suyo) */
+td button,
+td button[type="submit"] {
+    width: auto;
+    margin: 0;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.9rem;
+}
+
+/* Tablas más compactas */
+table {
+    font-size: 0.9rem;
+}
+
+th, td {
+    padding: 0.4rem 0.75rem;
+}
+
+/* Tablas de los Reyes: las dos columnas siempre al 50 %, para que las tres queden alineadas */
+.tabla-reyes {
+    table-layout: fixed;
+}
+
+.tabla-reyes th {
+    width: 50%;
+}

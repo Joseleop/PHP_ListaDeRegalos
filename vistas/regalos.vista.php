@@ -19,16 +19,21 @@
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Regalos</title>
+    <?php include("includes/head.php"); ?>
 </head>
 
 <body>
-    <?php include("includes/menu.php"); ?>
+    <header>
+        <?php include("includes/menu.php"); ?>
+    </header>
+
+    <main>
     <h1>Regalos</h1>
-    <p><?= $mensaje ?></p>
-    <table border="1">
+    <?php if ($mensaje != ""): ?>
+        <div class="aviso"><?= $mensaje ?></div>
+    <?php endif; ?>
+    <table>
         <!-- Header de la tabla -->
         <tr>
             <th>Regalo</th>
@@ -60,13 +65,11 @@
         <label>Nombre:
             <input type="text" name="nombre" maxlength="100" required value="<?= htmlspecialchars($valorNombre) ?>">
         </label>
-        <br>
 
         <label>Precio (€):
             <input type="number" name="precio" min="0" max="9999.99" step="0.01" required
                 value="<?= $valorPrecio ?>">
         </label>
-        <br>
 
         <label>Rey Mago:
             <select name="idRey">
@@ -82,7 +85,6 @@
                 <?php endforeach; ?>
             </select>
         </label>
-        <br>
 
         <?php if ($valorId == ""): ?>
             <button type="submit" name="insertar">Añadir</button>
@@ -91,6 +93,7 @@
             <a href="regalos.php">Cancelar</a>
         <?php endif; ?>
     </form>
+    </main>
 </body>
 
 </html>
