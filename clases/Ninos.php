@@ -11,12 +11,12 @@ class Ninos extends BaseDeDatos {
 
         $resultado = $this->conexion->query($sql);
 
-        $lista = [];
+        $listaNinos = [];
 
         while ($fila = $resultado->fetch_assoc()) {
-            $lista[] = $fila;
+            $listaNinos[] = $fila;
         }
-        return $lista;
+        return $listaNinos;
     }
 
     public function insertarNino($nombre, $apellidos, $fechaNacimiento, $esBueno) {

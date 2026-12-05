@@ -12,12 +12,12 @@ class Regalos extends BaseDeDatos {
 
         $resultado = $this->conexion->query($sql);
 
-        $lista = [];
+        $regalosDelNino = [];
 
         while ($fila = $resultado->fetch_assoc()) {
-            $lista[] = $fila;
+            $regalosDelNino[] = $fila;
         }
-        return $lista;
+        return $regalosDelNino;
     }
 
     public function insertarRegalo($nombre, $precio, $idRey) {
@@ -72,11 +72,11 @@ class Regalos extends BaseDeDatos {
 
         $resultado = $sentencia->get_result();
 
-        $lista = [];
+        $listaRegalos = [];
         while ($fila = $resultado->fetch_assoc()) {
-            $lista[] = $fila;
+            $listaRegalos[] = $fila;
         }
-        return $lista;
+        return $listaRegalos;
     }
 
     public function listarRegalosNoPedidos($idNino) {

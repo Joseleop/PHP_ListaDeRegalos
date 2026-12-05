@@ -9,12 +9,12 @@ class Reyes extends BaseDeDatos {
 
         $resultado = $this->conexion->query($sql);
 
-        $lista = [];
+        $listaReyes = [];
 
         while ($fila = $resultado->fetch_assoc()) {
-            $lista[] = $fila;
+            $listaReyes[] = $fila;
         }
-        return $lista;
+        return $listaReyes;
     }
 
     public function listarEntregas($idRey) {
@@ -32,11 +32,11 @@ class Reyes extends BaseDeDatos {
 
         $resultado = $sentencia->get_result();
 
-        $lista = [];
+        $listarEntregas = [];
         while ($fila = $resultado->fetch_assoc()) {
-            $lista[] = $fila;
+            $listarEntregas[] = $fila;
         }
-        return $lista;
+        return $listarEntregas;
     }
 
     public function decidirRegaloAEntregar($entrega) {
